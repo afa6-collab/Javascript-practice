@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <a href="https://www.google.com">支付成功<span>5</span>秒钟后跳转首页</a>
+  <script>
+    const a = document.querySelector('a');
+    let num = 5;
+    let timer = setInterval(() => {
+      a.querySelector('span').textContent = num;
+      if (num === 0) {
+        clearInterval(timer);
+        location.href = 'https://www.baidu.com';
+      }
+      num--;
+    }, 1000);
+  </script>
+</body>
+
+</html>

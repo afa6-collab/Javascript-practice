@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    div {
+      width: 100px;
+      height: 100px;
+      border: 1px solid black;
+    }
+  </style>
+</head>
+
+<body>
+  <div></div>
+  <script>
+    const div = document.querySelector('div');
+    function move() {
+      const date = new Date();
+
+      let h = date.getHours();
+      let m = date.getMinutes();
+      let s = date.getSeconds();
+      if (h < 10) {
+        h = '0' + h;
+      } else {
+        h = h;
+      }
+      if (m < 10) {
+        m = '0' + m;
+      } else {
+        m = m;
+      }
+      if (s < 10) {
+        s = '0' + s;
+      } else {
+        s = s;
+      }
+      return `今天是${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日
+      ${h}:${m}:${s}`;
+    }
+    let text = move();
+    setInterval(() => {
+      let text = move();
+
+      div.innerHTML = text;
+
+    }, 1000)
+  </script>
+</body>
+
+</html>

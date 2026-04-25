@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    // 随机数
+    let i = ['张飞', '赵云', '黄忠', '马超', '典韦', '黄忠', '马超', '刘备', '曹操']
+    let random = Math.floor(Math.random() * i.length)
+    console.log(i[random]);
+    i.splice(random, 1)
+    console.log(i);
+  </script>
+</body>
+
+</html>

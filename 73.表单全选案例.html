@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <table>
+    <tr>
+      <th class="allCheck">
+        <input type="checkbox" name="" id="checkAll"><span class="all">全选</span>
+      </th>
+      <th>商品</th>
+      <th>商家</th>
+      <th>价格</th>
+    </tr>
+    <tr>
+      <td>
+        <input type="checkbox" name="check" class="ck">
+      </td>
+      <td>商品1</td>
+      <td>商家1</td>
+      <td>价格1</td>
+    </tr>
+    <tr>
+      <td>
+        <input type="checkbox" name="check" class="ck">
+      </td>
+      <td>商品2</td>
+      <td>商家2</td>
+      <td>价格2</td>
+    </tr>
+  </table>
+  <script>
+    const checkAll = document.querySelector('#checkAll')
+    const ck = document.querySelectorAll('.ck')
+    checkAll.addEventListener('click', function () {
+      for (let i = 0; i < ck.length; i++) {
+        ck[i].checked = this.checked
+      }
+    })
+    ck.addEventListener('click', function () {
+      if (ck) {
+        checkAll.checked = ck.checked
+      }
+    })
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    .ad-banner {
+      /* 基础布局 */
+      position: relative;
+      /* 必须：让关闭按钮相对于此容器定位 */
+      display: flex;
+      align-items: center;
+      /* 垂直居中 */
+      justify-content: center;
+      /* 水平居中 */
+
+      /* 视觉样式 */
+      width: 100%;
+      /* 宽度撑满 */
+      height: 120px;
+      /* 根据图片比例设置高度 */
+      background-color: #f9cbd3;
+      /* 粉色背景 */
+      cursor: pointer;
+    }
+
+    .ad-text {
+      /* 文字样式 */
+      font-family: "Microsoft YaHei", sans-serif;
+      font-size: 32px;
+      font-weight: bold;
+      color: #000;
+    }
+
+    .close-btn {
+      /* 定位到右上角 */
+      position: absolute;
+      top: 5px;
+      right: 5px;
+
+      /* 按钮外观 */
+      width: 20px;
+      height: 20px;
+      line-height: 18px;
+      /* 微调让字母 x 居中 */
+      text-align: center;
+      background-color: #a0c9e6;
+      /* 浅蓝色背景 */
+      color: #333;
+      font-size: 14px;
+      border: 1px solid #7ea6c2;
+      cursor: pointer;
+    }
+
+    /* 简单的交互效果 */
+    .close-btn:hover {
+      background-color: #8bb3cf;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="ad-banner">
+    <span class="ad-text">我是广告</span>
+    <span class="close-btn">x</span>
+  </div>
+  <div class="ad-banner">
+    <span class="ad-text">我是广告</span>
+    <span class="close-btn">x</span>
+  </div>
+  <div class="ad-banner">
+    <span class="ad-text">我是广告</span>
+    <span class="close-btn">x</span>
+  </div>
+
+  <script>
+    // const ad = document.querySelector('.close-btn');
+    // ad.addEventListener('click', function () {
+    //   this.parentNode.style.display = 'none';
+    // })
+    const ad = document.querySelectorAll('.close-btn');
+    for (let i = 0; i < ad.length; i++) {
+      ad[i].addEventListener('click', function () {
+        this.parentNode.style.display = 'none';
+      })
+    }
+  </script>
+</body>
+
+</html>

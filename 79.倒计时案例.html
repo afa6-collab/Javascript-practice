@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <title>下班倒计时 - 案例</title>
+  <style>
+    /* 基础样式重置 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background-color: #f4f4f4;
+      font-family: "Microsoft YaHei", sans-serif;
+    }
+
+    /* 主容器：对应图片中的深红色大盒子 */
+    .countdown-card {
+      width: 350px;
+      height: 450px;
+      background-color: #a52d2d;
+      /* 深红色背景 */
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* 顶部日期：今天是2222年2月22日 */
+    .today-date {
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+
+    /* 标题：下班倒计时 */
+    .title {
+      font-size: 36px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      margin-bottom: 40px;
+    }
+
+    /* 倒计时数字区域 */
+    .timer-display {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 60px;
+    }
+
+    .time-box {
+      width: 60px;
+      height: 60px;
+      background-color: #333;
+      /* 黑色数字背景 */
+      font-size: 32px;
+      font-weight: bold;
+      line-height: 60px;
+      border-radius: 4px;
+    }
+
+    .separator {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    /* 底部提示：18:30:00下课 */
+    .footer-note {
+      font-size: 24px;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="countdown-card">
+    <div class="today-date" id="current-date">今天是2026年2月6日</div>
+
+    <h2 class="title">下班倒计时</h2>
+
+    <div class="timer-display">
+      <div class="time-box" id="hour">00</div>
+      <div class="separator">:</div>
+      <div class="time-box" id="minute">25</div>
+      <div class="separator">:</div>
+      <div class="time-box" id="second">20</div>
+    </div>
+
+    <div class="footer-note">18:30:00下班</div>
+  </div>
+
+  <script>
+    // 这里可以结合你之前写的定时器代码来驱动数字跳动
+    // 逻辑：获取当前时间 -> 计算与18:30的时间差 -> 填充到对应的 div 中
+
+  </script>
+</body>
+
+</html>

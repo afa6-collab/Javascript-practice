@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    // function getMax(x, y) {
+    //   return x > y ? x : y
+    // }
+    // let max = getMax(11, 168)
+    // console.log(max)
+
+    function getMax(arr = []) {
+      let max = arr[0]
+      for (let index = 0; index < arr.length; index++) {
+        if (max < arr[index]) {
+          max = arr[index]
+        }
+      }
+      let min = arr[0]
+      for (let i = 0; i < arr.length; i++) {
+        if (min > arr[i]) {
+          min = arr[i]
+        }
+      }
+      return [max, min]
+
+    }
+    let max = getMax([2, 4, 6, 8, 10])
+    console.log(max)
+
+  </script>
+</body>
+
+</html>

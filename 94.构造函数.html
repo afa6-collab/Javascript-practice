@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // function Goods(name,price,num){
+        //     this.name = name;
+        //     this.price = price;
+        //     this.num = num;
+        // }
+        // const xiaomi = new Goods('小米',1999,20);
+        // const huawei = new Goods('华为',3999,59);
+        // const apple = new Goods('苹果',8888,10);
+        // console.log(xiaomi,huawei,apple);
+        const Goods = (name,price,num)=>({name,price,num})
+        const xiaomi = Goods('小米',1999,20);
+        const huawei = Goods('华为',3999,59);
+        const apple = Goods('苹果',8888,10);
+        console.log(xiaomi,huawei,apple);
+    </script>
+</body>
+</html>

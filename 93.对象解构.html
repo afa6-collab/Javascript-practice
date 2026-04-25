@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const pig = {
+            name: '佩奇',
+            age: 3,
+            gender: '女',
+            color: '粉色',
+            weight: 10,
+            height: 100,
+            length: 100,
+        }
+        const {name:userName1,age:age1,gender:gender1,color:color1,weight:weight1,height:height1,length:length1} = pig
+        console.log(userName1,age1,gender1,color1,weight1,height1,length1);
+        function getUserInfo(){
+            return {
+                name: '佩奇',
+                age: 3,
+                gender: '女',
+                family: {
+                    father: '乔治',
+                    mother: '猪妈妈',
+                    sister: '佩奇的妹妹',
+                }
+            }
+        };
+        const {name:userName2,age:age2,gender:gender2,family:{father,mother,sister}} = getUserInfo()
+        console.log(userName2,age2,gender2,father,mother,sister);
+    </script>
+</body>
+</html>

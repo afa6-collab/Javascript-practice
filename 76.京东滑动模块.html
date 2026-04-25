@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <title>仿京东固定头部</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* 清除默认样式 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* 顶部导航栏 */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 80px;
+      background-color: purple;
+      color: #fff;
+      text-align: center;
+      line-height: 80px;
+      font-size: 24px;
+      z-index: 999;
+      transition: all 0.3s;
+    }
+
+    /* 页面主体（版心） */
+    .main {
+      width: 1200px;
+      height: 2000px;
+      background-color: pink;
+      margin: 0 auto;
+      /* 关键：给 fixed 头部让位置 */
+      padding: 20px;
+    }
+
+    /* 秒杀模块 */
+    .seckill {
+      width: 300px;
+      height: 300px;
+      background-color: skyblue;
+      font-size: 16px;
+      margin-top: 500px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 顶部导航栏 -->
+  <div class="header">
+    我是顶部导航栏
+  </div>
+
+  <!-- 页面主体 -->
+  <div class="main">
+    <!-- 秒杀模块 -->
+    <div class="seckill">
+      秒杀模块
+    </div>
+  </div>
+  <script>
+    const header = document.querySelector('.header');
+    const seckill = document.querySelector('.seckill');
+    window.addEventListener('scroll', function () {
+      const n = document.documentElement.scrollTop
+      if (n >= seckill.offsetTop) {
+        header.style.top = 0;
+      } else {
+        header.style.top = -80 + 'px';
+      }
+    })
+  </script>
+</body>
+
+</html>

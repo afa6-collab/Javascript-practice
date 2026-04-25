@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    // 第一种方式
+    let m = setInterval(function () {
+      console.log("定时器执行");
+    }, 1000);
+    // 第二种方式
+    function fw() {
+      console.log('执行定时器');
+      setTimeout(fw, 1000);
+    }
+    let n = setTimeout(fw, 1000);
+    // 关闭定时器
+    clearInterval(m);
+  </script>
+</body>
+
+</html>

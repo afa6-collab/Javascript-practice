@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    console.log(3 > 5);
+    console.log(3 >= 3);
+    console.log(3 < 5);
+    // 比较运算符会把字符串类型隐式转换成数字类型 '2' = 2 双等号只判断数值，不判断类型
+    console.log(2 == 2);
+    console.log(2 == '2');
+    // 因为它们都表示“没有值”，所以宽松相等判断为 true
+    console.log(undefined == null);
+    // 严格相等下，类型不同，所以false
+    console.log(undefined === null);
+    // === 全等 判断 值 和 数据类型都一样才行
+    // 以后判断是否相等 用===
+    console.log(2 === '2');
+    // NaN 不等于任何人，包括他自己
+    console.log(NaN === NaN);
+    console.log(2 !== '2');
+
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <title>学生就业统计表</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f5f6fa;
+      padding: 30px;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    form {
+      margin-bottom: 20px;
+    }
+
+    input,
+    select,
+    button {
+      padding: 8px;
+      margin-right: 10px;
+    }
+
+    button {
+      background: #4CAF50;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.8;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+    }
+
+    th,
+    td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background: #f2f2f2;
+    }
+
+    .delete-btn {
+      background: #ff4d4f;
+      color: #fff;
+      border: none;
+      padding: 5px 10px;
+      cursor: pointer;
+    }
+
+    .title {
+      margin: 15px 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>学生就业统计表</h1>
+
+  <form id="form">
+    <input type="text" id="uname" placeholder="姓名" required>
+    <input type="number" id="age" placeholder="年龄" required>
+    <input type="number" id="salary" placeholder="薪资" required>
+
+    <select id="gender">
+      <option value="男">男</option>
+      <option value="女">女</option>
+    </select>
+
+    <select id="city">
+      <option value="北京">北京</option>
+      <option value="上海">上海</option>
+      <option value="广州">广州</option>
+      <option value="深圳">深圳</option>
+    </select>
+
+    <button type="submit">添加</button>
+  </form>
+
+  <div class="title">
+    共有数据 <span id="total">0</span> 条
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>姓名</th>
+        <th>年龄</th>
+        <th>性别</th>
+        <th>薪资</th>
+        <th>就业城市</th>
+        <th>录入时间</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+    <tbody id="tbody">
+    </tbody>
+  </table>
+
+  <script>
+    let data = JSON.parse(localStorage.getItem('students')) || [];
+    let tbody = document.getElementById('tbody');
+    let total = document.getElementById('total');
+
+    function saveData() {
+      localStorage.setItem('students', JSON.stringify(data));
+    }
+
+    function render() {
+      tbody.innerHTML = '';
+      data.forEach((item, index) => {
+        let tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${index + 1}</td>
+            <td>${item.uname}</td>
+            <td>${item.age}</td>
+            <td>${item.gender}</td>
+            <td>${item.salary}</td>
+            <td>${item.city}</td>
+            <td>${item.time}</td>
+            <td><button class="delete-btn" onclick="del(${index})">删除</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+      total.innerText = data.length;
+    }
+
+    function del(index) {
+      if (confirm('确定删除吗？')) {
+        data.splice(index, 1);
+        saveData();
+        render();
+      }
+    }
+
+    document.getElementById('form').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      let student = {
+        uname: document.getElementById('uname').value,
+        age: document.getElementById('age').value,
+        salary: document.getElementById('salary').value,
+        gender: document.getElementById('gender').value,
+        city: document.getElementById('city').value,
+        time: new Date().toLocaleString()
+      };
+
+      data.push(student);
+      saveData();
+      render();
+      this.reset();
+    });
+
+    render();
+  </script>
+
+</body>
+
+</html>

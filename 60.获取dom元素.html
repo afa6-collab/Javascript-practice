@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <h1><span id="one"></span></h1>
+  <h2><span id="two"></span></h2>
+  <h3><span id="three"></span></h3>
+  <script>
+    const arr = ['刘德华', '张学友', '周杰伦', '林俊杰']
+    const M = Math.floor(Math.random() * arr.length)
+    const one = document.getElementById('one')
+    one.innerHTML = arr[M]
+    arr.splice(M, 1)
+    const c = Math.floor(Math.random() * arr.length)
+
+    const two = document.getElementById('two')
+    two.innerHTML = arr[c]
+    arr.splice(c, 1)
+    const n = Math.floor(Math.random() * arr.length)
+
+    const three = document.getElementById('three')
+    three.innerHTML = arr[n]
+
+  </script>
+</body>
+
+</html>

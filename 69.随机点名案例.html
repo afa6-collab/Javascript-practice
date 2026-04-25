@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <title>随机点名</title>
+  <style>
+    /* 页面整体居中 */
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      /* 水平居中 */
+      align-items: center;
+      /* 垂直居中 */
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+    }
+
+    /* 主容器 */
+    .container {
+      text-align: center;
+      background: #fff;
+      padding: 40px 60px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      margin-bottom: 30px;
+    }
+
+    .name {
+      font-size: 20px;
+      margin-bottom: 30px;
+    }
+
+    .name span {
+      color: red;
+      font-weight: bold;
+    }
+
+    /* 按钮区域 */
+    .buttons {
+      display: flex;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    button {
+      padding: 10px 30px;
+      font-size: 16px;
+      cursor: pointer;
+      border: 1px solid #ccc;
+      background-color: #fff;
+      border-radius: 4px;
+    }
+
+    button:hover {
+      background-color: #f0f0f0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>随机点名</h1>
+
+    <div class="name">
+      名字是：<span>这里显示姓名</span>
+    </div>
+
+    <div class="buttons">
+      <button class="start">开始</button>
+      <button class="stop">结束</button>
+    </div>
+  </div>
+  <script>
+    const arr = ["张三", "李四", "王五", "赵六", "孙七", "田八"]
+    const span = document.querySelector('.name span')
+    let i = null
+    let randomName = null
+    const start = document.querySelector('.start');
+    start.addEventListener('click', function () {
+      i = setInterval(function () {
+
+        randomName = arr[Math.floor(Math.random() * arr.length)];
+        span.innerHTML = `是${randomName}`;
+      }, 100);
+      if (arr.length === 0) {
+        start.disabled = true;
+        stop.disabled = true;
+        alert('没有名字可以点名！')
+      }
+    }
+    )
+    const stop = document.querySelector('.stop');
+    stop.addEventListener('click', function () {
+      clearInterval(i);
+      arr.splice(randomName, 1);
+    }
+    )
+
+  </script>
+</body>
+
+</html>

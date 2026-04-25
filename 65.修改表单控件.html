@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <!-- <input type="text" value="sz" > -->
+  <input type="checkbox" name="checkbox" id="" checked>
+  <button>点击</button>
+  <script>
+    // 方式一：直接修改value属性
+    // const ipt = document.querySelector('input');
+    // ipt.value = 'njsgdsz'
+    // 修改checked属性
+    const checkbox = document.querySelector('input[type="checkbox"]');
+    checkbox.checked = false;
+    console.log(checkbox.checked);
+    // 修改按钮属性
+    const btn = document.querySelector('button');
+    btn.disabled = true;
+  </script>
+</body>
+
+</html>

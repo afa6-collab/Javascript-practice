@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    function random(m, n) {
+      return Math.floor(Math.random() * (n - m + 1)) + m;
+    }
+    let num = random(1, 10);
+    let count = 0;
+    let b = true
+    for (let i = 1; i < 4; i++) {
+      count++;
+      let a = +prompt("请输入一位数字:");
+      if (isNaN(a)) {
+        alert('请输入数字')
+        continue;
+      }
+      if (a > num) {
+        alert("你输入的数字大了");
+      } else if (a < num) {
+        alert("你输入的数字小了");
+      } else {
+        b = false;
+        alert("恭喜你猜对了");
+        break;
+      }
+    }
+    if (b) {
+      alert("你已经猜了" + count + "次,你失败了");
+    }
+
+  </script>
+</body>
+
+</html>

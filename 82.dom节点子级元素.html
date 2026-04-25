@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <ul>
+    <li>1</li>
+  </ul>
+  <script>
+    const li = document.createElement('li')
+    li.textContent = '2'
+    const ul = document.querySelector('ul')
+    // 元素加在最后面
+    // ul.appendChild(li)
+    // 指定元素加在哪里
+    ul.insertBefore(li, ul.children[0])
+  </script>
+</body>
+
+</html>

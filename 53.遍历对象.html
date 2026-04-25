@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <script>
+    // 遍历对象
+    let students = [
+      {
+        name: '小明',
+        age: 18,
+        gender: '男',
+        homewown: '河北省'
+      },
+      {
+        name: '小红',
+        age: 19,
+        gender: '女',
+        homewown: '山西省'
+      },
+      {
+        name: '小刚',
+        age: 20,
+        gender: '男',
+        homewown: '辽宁省'
+      },
+      {
+        name: '小李',
+        age: 21,
+        gender: '女',
+        homewown: '吉林省'
+      }
+    ]
+    for (let i = 0; i < students.length; i++) {
+      let x = students[i]
+      for (let key in x) {
+        console.log(x[key])
+      }
+    }
+  </script>
+</body>
+
+</html>

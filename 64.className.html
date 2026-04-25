@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <div class="box"></div>
+  <script>
+    const box = document.querySelector('.box');
+    // 添加
+    box.classList.add('active');
+    // 移除
+    box.classList.remove('box');
+    // 切换
+    box.classList.toggle('active');
+    // 批量添加
+    box.classList.add('active', 'active2');
+    // 批量移除
+    box.classList.remove('active', 'active2');
+    // 批量切换
+    box.classList.toggle('active', 'active2');
+    // 遍历
+    box.classList.forEach(function (item) {
+      console.log(item);
+    });
+    // 判断是否存在
+    console.log(box.classList.contains('active'));  // true
+  </script>
+</body>
+
+</html>

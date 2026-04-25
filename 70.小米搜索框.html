@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    ul {
+      display: none;
+      list-style: none;
+      text-decoration: none;
+      color: black;
+    }
+  </style>
+</head>
+
+<body>
+  <input type="search">
+  <ul class="search-result">
+    <li><a href="#">全部商品</a></li>
+    <li><a href="#">小米11</a></li>
+    <li><a href="#">小米10s</a></li>
+    <li><a href="#">小米笔记本</a></li>
+    <li><a href="#">小米手机</a></li>
+    <li><a href="#">小米空调</a></li>
+    <li><a href="#">小米冰箱</a></li>
+  </ul>
+  <script>
+    const input = document.querySelector('input');
+    const result = document.querySelector('.search-result');
+    input.addEventListener('focus', function () {
+      result.style.display = 'block';
+    });
+    input.addEventListener('blur', function () {
+      result.style.display = 'none';
+    });
+  </script>
+</body>
+
+</html>

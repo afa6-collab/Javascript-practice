@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function star() {
+            star.prototype={
+                constructor:star,
+                sing:function(){
+                    console.log('唱歌');
+                },
+                dance:function(){
+                    console.log('舞蹈')
+                }
+            }
+            console.log(star.prototype);
+
+        }
+        star()
+
+    </script>
+</body>
+</html>

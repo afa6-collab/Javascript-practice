@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body>
+  <!DOCTYPE html>
+  <html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+      span {
+        opacity: 0;
+      }
+    </style>
+  </head>
+
+  <body>
+    <textarea name="text" id="tx"></textarea>
+    <span>0/200</span>
+    <div class="list">
+      <div class="item" style="display: none;">
+        <i class="avatar"></i>
+        <div class="info">
+          <div class="name">清风徐来</div>
+          <div class="text">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Voluptatum, excepturi.</div>
+          <div class="time">2026-1-28 12:00:00</div>
+        </div>
+      </div>
+    </div>
+    <script>
+      const list = document.querySelector('.item');
+      const i = document.querySelector('#tx');
+      const span = document.querySelector('span');
+      let text = document.querySelector('.text')
+      i.addEventListener('focus', function () {
+        span.style.opacity = 1;
+      });
+      i.addEventListener('input', function () {
+        const len = i.value.length;
+        span.textContent = `${len}/200`;
+      });
+      i.addEventListener('keyup', function (e) {
+        if (e.key === 'Enter') {
+          list.style.display = 'block';
+          text.innerHTML = i.value;
+          i.value = '';
+        }
+      })
+    </script>
+  </body>
+
+  </html>
+</body>
+
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    div {
+      width: 200px;
+      height: 200px;
+    }
+  </style>
+</head>
+
+<body>
+  <div></div>
+  <script>
+    function getRandomColor(flag) {
+      let color = '#'
+      let arr = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f']
+      if (flag) {
+
+        for (let i = 1; i <= 6; i++) {
+          let a = Math.floor(Math.random() * arr.length)
+          color += arr[a]
+        }
+        return color
+
+      } else {
+        let r = Math.floor(Math.random() * 256)
+        let g = Math.floor(Math.random() * 256)
+        let b = Math.floor(Math.random() * 256)
+        return 'rgb(' + r + ',' + g + ',' + b + ')'
+      }
+    }
+    console.log(getRandomColor(false));
+    console.log(getRandomColor(true));
+    let div = document.querySelector('div');
+    div.style.backgroundColor = getRandomColor(false);
+  </script>
+</body>
+
+</html>

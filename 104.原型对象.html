@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const star =function(uname,age){
+            this.uname=uname
+            this.age=age
+        }
+        star.prototype.sing=function(){
+            console.log('唱歌');
+        }
+        const ldh=new star('刘德华',18)
+        const zxy=new star('张学友',19)
+        ldh.sing()
+        zxy.sing()
+        console.log(ldh.sing===zxy.sing);
+        
+    </script>
+</body>
+</html>

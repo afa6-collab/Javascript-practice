@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>注册页面</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Microsoft YaHei", sans-serif;
+      background-color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .register-container {
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .input-group {
+      position: relative;
+      border: 1px solid #e0e0e0;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      padding: 10px 15px;
+      margin-bottom: 3px;
+    }
+
+    .input-group input {
+      border: none;
+      outline: none;
+      width: 100%;
+      font-size: 14px;
+      color: #333;
+      padding-left: 10px;
+    }
+
+    .input-group input::placeholder {
+      color: #ccc;
+    }
+
+    .input-group::before {
+      content: '';
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid #999;
+      border-radius: 3px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .captcha-group {
+      justify-content: space-between;
+    }
+
+    .get-code {
+      background: none;
+      border: none;
+      color: #66ccb3;
+      font-size: 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      padding-left: 10px;
+    }
+
+    /* 错误提示样式 */
+    .input-tip {
+      color: red;
+      font-size: 11px;
+      padding: 2px 15px;
+      min-height: 16px;
+    }
+
+    .agreement {
+      font-size: 12px;
+      color: #666;
+      display: flex;
+      align-items: center;
+      margin: 25px 0 10px;
+    }
+
+    .agreement input {
+      margin-right: 8px;
+    }
+
+    .agreement a {
+      color: #66ccb3;
+      text-decoration: none;
+    }
+
+    /* 用户协议错误提示 */
+    .agree-tip {
+      color: red;
+      font-size: 11px;
+      padding: 0 0 15px 24px;
+      min-height: 16px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background-color: #66ccb3;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .submit-btn:hover {
+      background-color: #57b09a;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="register-container">
+    <form class="register-form">
+
+      <div class="input-group">
+        <i class="icon-user"></i>
+        <input type="text" placeholder="设置用户名称">
+      </div>
+      <div class="input-tip"></div>
+
+      <div class="input-group">
+        <i class="icon-phone"></i>
+        <input type="tel" placeholder="输入手机号码">
+      </div>
+      <div class="input-tip"></div>
+
+      <div class="input-group captcha-group">
+        <i class="icon-shield"></i>
+        <input type="text" placeholder="短信验证码">
+        <button type="button" class="get-code">发送验证码</button>
+      </div>
+      <div class="input-tip"></div>
+
+      <div class="input-group">
+        <i class="icon-lock"></i>
+        <input type="password" placeholder="设置6至20位字母、数字和符号组合">
+      </div>
+      <div class="input-tip"></div>
+
+      <div class="input-group">
+        <i class="icon-lock"></i>
+        <input type="password" placeholder="请再次输入上面密码">
+      </div>
+      <div class="input-tip"></div>
+
+      <div class="agreement">
+        <input type="checkbox" id="agree">
+        <label for="agree">已阅读并同意 <a href="#">《用户服务协议》</a></label>
+      </div>
+      <div class="agree-tip"></div>
+
+      <button type="submit" class="submit-btn">下一步</button>
+    </form>
+  </div>
+
+  <script>
+    // 获取所有输入框
+    const inputs = document.querySelectorAll('.input-group input')
+    // inputs[0] = 用户名
+    // inputs[1] = 手机号
+    // inputs[2] = 验证码
+    // inputs[3] = 密码
+    // inputs[4] = 确认密码
+
+    // 获取所有提示div（直接写在HTML里，不用动态创建）
+    const tips = document.querySelectorAll('.input-tip')
+    // tips[0] = 用户名提示
+    // tips[1] = 手机号提示
+    // tips[2] = 验证码提示
+    // tips[3] = 密码提示
+    // tips[4] = 确认密码提示
+
+    const agreeTip = document.querySelector('.agree-tip')
+
+    // ─────────────────────────────────────
+    // 核心函数：给输入框绑定实时验证
+    // ─────────────────────────────────────
+    function bindInput(输入框, tip, 验证规则, 错误提示) {
+      输入框.addEventListener('change', function () {
+        tip.innerHTML = 验证规则(输入框.value) ? '' : 错误提示
+      })
+    }
+
+    // ─────────────────────────────────────
+    // 验证码倒计时函数
+    // ─────────────────────────────────────
+    function bindCaptcha(按钮, 秒数) {
+      按钮.addEventListener('click', function () {
+        alert('验证码已发送，请注意查收')
+        按钮.disabled = true
+        let i = 秒数
+        const timer = setInterval(function () {
+          i--
+          按钮.innerText = `${i}秒后重发`
+          if (i === 0) {
+            clearInterval(timer)
+            按钮.innerText = '重新发送'
+            按钮.disabled = false
+          }
+        }, 1000)
+      })
+    }
+
+    // ─────────────────────────────────────
+    // 绑定实时验证
+    // ─────────────────────────────────────
+    bindInput(inputs[0], tips[0], val => /^[a-zA-Z0-9]{2,20}$/.test(val), '用户名格式不正确')
+    bindInput(inputs[1], tips[1], val => /^1[3-9]\d{9}$/.test(val), '手机号格式不正确')
+    bindInput(inputs[3], tips[3], val => /^[a-zA-Z0-9!@#$%^&*]{6,20}$/.test(val), '密码格式不正确')
+    bindInput(inputs[4], tips[4], val => val === inputs[3].value, '两次密码不一致')
+    bindCaptcha(document.querySelector('.get-code'), 5)
+
+    // ─────────────────────────────────────
+    // 提交时统一校验所有表单
+    // ─────────────────────────────────────
+    const rules = [
+      { input: inputs[0], tip: tips[0], validate: val => /^[a-zA-Z0-9]{2,20}$/.test(val), msg: '请输入用户名' },
+      { input: inputs[1], tip: tips[1], validate: val => /^1[3-9]\d{9}$/.test(val), msg: '请输入正确的手机号' },
+      { input: inputs[2], tip: tips[2], validate: val => val.trim() !== '', msg: '请输入验证码' },
+      { input: inputs[3], tip: tips[3], validate: val => /^[a-zA-Z0-9!@#$%^&*]{6,20}$/.test(val), msg: '请输入密码' },
+      { input: inputs[4], tip: tips[4], validate: val => val === inputs[3].value, msg: '两次密码不一致' },
+    ]
+
+    document.querySelector('.submit-btn').addEventListener('click', function (e) {
+      e.preventDefault()
+
+      let isValid = true
+
+      // 校验所有输入框
+      rules.forEach(function (rule) {
+        if (!rule.validate(rule.input.value)) {
+          rule.tip.innerHTML = rule.msg
+          isValid = false
+        } else {
+          rule.tip.innerHTML = ''
+        }
+      })
+
+      // 校验用户协议（你自己写的部分）
+      const checkbox = document.querySelector('#agree')
+      if (!checkbox.checked) {
+        agreeTip.innerHTML = '请阅读并同意用户服务协议'
+        isValid = false
+      } else {
+        agreeTip.innerHTML = ''
+      }
+
+      if (!isValid) return
+
+      // 全部通过
+      console.log('所有验证通过，可以提交！')
+      alert('注册成功！')
+    })
+    
+  </script>
+</body>
+
+</html>
